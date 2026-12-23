@@ -54,12 +54,9 @@
       <div class="sites">
         <a class="site" href="./"><p class="n">个人主页</p><p class="d">就是这里，文章和留言都在下面</p></a>
         <a class="site" href="https://github.com/orain0814-netizen" target="_blank" rel="noopener"><p class="n">GitHub</p><p class="d">我做的东西，代码都在这</p></a>
+        <a class="site" href="#"><p class="n">待添加</p><p class="d">以后做了新网站放这里</p></a>
+        <a class="site" href="#"><p class="n">待添加</p><p class="d">以后做了新网站放这里</p></a>
       </div>
-    </section>
-
-    <section id="posts">
-      <h2>文章</h2>
-      <div id="post-list"><div class="empty">第一篇文章还在写。想看什么，或者想让我写什么，在下面留言告诉我。</div></div>
     </section>
 
     <section id="guestbook">
@@ -81,16 +78,6 @@
       requiredMeta: ['nick'],
       login: 'disable',
     });
-  </script>
-  <script>
-    fetch('https://yuqianqian-waline.orain0814.workers.dev/blog/posts').then(r=>r.json()).then(d=>{
-      const posts=d.posts||[];
-      if(!posts.length) return;
-      const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-      document.getElementById('post-list').innerHTML=posts.map(p=>
-        '<article class="post"><p class="t">'+esc(p.title)+'</p><p class="d">'+esc((p.created_at||'').slice(0,10))+'</p><p class="s">'+esc(p.content).split('\n').join('<br>')+'</p></article>'
-      ).join('');
-    }).catch(()=>{});
   </script>
 </body>
 </html>
