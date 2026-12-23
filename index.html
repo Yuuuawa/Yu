@@ -89,6 +89,9 @@
         const t=((b.getAttribute('aria-label')||'')+(b.title||'')+(b.href||'')).toLowerCase();
         if(t.includes('markdown')||t.includes('rss')||t.includes('waline')) b.style.display='none';
       });
+      document.querySelectorAll('#waline *').forEach(el=>{
+        if(el.children.length===0 && el.textContent.includes('你认为这篇文章怎么样')) el.textContent=el.textContent.replace('这篇文章','这个网站');
+      });
     }).observe(document.getElementById('waline'),{childList:true,subtree:true});
   </script>
 </body>
