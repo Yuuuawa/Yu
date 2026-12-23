@@ -84,8 +84,8 @@
 
   <script>
     new MutationObserver(()=>{
-      document.querySelectorAll('#waline button').forEach(b=>{
-        const t=(b.getAttribute('aria-label')||b.title||'').toLowerCase();
+      document.querySelectorAll('#waline button, #waline a').forEach(b=>{
+        const t=((b.getAttribute('aria-label')||'')+(b.title||'')+(b.href||'')).toLowerCase();
         if(t.includes('markdown')) b.style.display='none';
       });
     }).observe(document.getElementById('waline'),{childList:true,subtree:true});
