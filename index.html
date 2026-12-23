@@ -69,11 +69,13 @@
     });
   </script>
   <script>
-    fetch('posts.json?t='+Date.now()).then(r=>r.json()).then(posts=>{
+    fetch('https://yuqianqian-waline.orain0814.workers.dev/blog/posts').then(r=>r.json()).then(d=>{
+      const posts=d.posts||[];
       if(!posts.length) return;
-      const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+      const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
       document.getElementById('post-list').innerHTML=posts.map(p=>
-        '<article class="post"><p class="t">'+esc(p.title)+'</p><p class="d">'+esc(p.date)+'</p><p class="s">'+esc(p.content).replace(/\n/g,'<br>')+'</p></article>'
+        '<article class="post"><p class="t">'+esc(p.title)+'</p><p class="d">'+esc((p.created_at||'').slice(0,10))+'</p><p class="s">'+esc(p.content).replace(/
+/g,'<br>')+'</p></article>'
       ).join('');
     }).catch(()=>{});
   </script>
