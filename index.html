@@ -37,11 +37,25 @@
   @media (max-width:520px){.sites{grid-template-columns:1fr}}
   .wl-markdown,.wl-action-markdown,.wl-power,.wl-rss{display:none!important}
   footer{margin-top:56px;text-align:center;color:#6e757f;font-size:13px}
+  .fold-head{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;background:#1c1f24;border:1px solid #2a2e35;border-radius:14px;color:#f0f0f0;cursor:pointer;font:inherit;text-align:left}
+  .fold-head:hover{border-color:#3d434d}
+  .fold-head .t{font-size:20px;font-weight:600;letter-spacing:1px}
+  .fold-head .hint{color:#9aa1ab;font-size:13px}
+  .fold-head .arrow{transition:transform .35s;color:#8ab4f8;font-size:18px}
+  #guestbook.open .arrow{transform:rotate(180deg)}
+  .fold-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+  #guestbook.open .fold-body{grid-template-rows:1fr}
+  .fold-inner{overflow:hidden;min-height:0}
+  .rain{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+  .rain i{position:absolute;top:-12%;width:1px;height:52px;background:linear-gradient(transparent,rgba(190,215,255,.55));animation:fall linear infinite}
+  @keyframes fall{to{transform:translateY(120vh)}}
+  .cover{position:relative}
+  @media (prefers-reduced-motion:reduce){.rain{display:none}.fold-body,.fold-head .arrow{transition:none}}
   @media (max-width:520px){.cover{height:36vh;min-height:220px}.avatar{width:112px;height:112px;font-size:44px}h1{font-size:32px}.bio{font-size:16px}}
 </style>
 </head>
 <body>
-  <div class="cover" role="img" aria-label="背景图"></div>
+  <div class="cover" role="img" aria-label="背景图"><div class="rain" aria-hidden="true"></div></div>
   <main>
     <div class="head">
       <div class="avatar"><img src="avatar.jpg" alt="雨浅浅的头像"></div>
@@ -61,8 +75,11 @@
     </section>
 
     <section id="guestbook">
-      <h2>留言</h2>
-      <div id="waline"></div>
+      <button class="fold-head" id="foldBtn" aria-expanded="false" aria-controls="foldBody">
+        <span><span class="t">留言</span> <span class="hint" id="foldHint">点开看看，也可以留一句</span></span>
+        <span class="arrow">⌄</span>
+      </button>
+      <div class="fold-body" id="foldBody"><div class="fold-inner"><div id="waline"></div></div></div>
     </section>
 
     <footer>雨浅浅的个人主页</footer>
@@ -84,6 +101,10 @@
   </script>
 
   <script>
+    const gb=document.getElementById('guestbook'),fb=document.getElementById('foldBtn'),fh=document.getElementById('foldHint');
+    fb.addEventListener('click',()=>{const open=gb.classList.toggle('open');fb.setAttribute('aria-expanded',open);fh.textContent=open?'点一下收起':'点开看看，也可以留一句';});
+    const rain=document.querySelector('.rain');
+    for(let i=0;i<36;i++){const d=document.createElement('i');d.style.left=Math.random()*100+'%';d.style.animationDuration=(0.9+Math.random()*1.4)+'s';d.style.animationDelay=(-Math.random()*2)+'s';d.style.opacity=0.25+Math.random()*0.6;rain.appendChild(d);}
     new MutationObserver(()=>{
       document.querySelectorAll('#waline button, #waline a').forEach(b=>{
         const t=((b.getAttribute('aria-label')||'')+(b.title||'')+(b.href||'')).toLowerCase();
