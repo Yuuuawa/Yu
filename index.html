@@ -35,7 +35,7 @@
   .site .n{font-size:16px;font-weight:600;margin:0 0 6px}
   .site .d{color:#9aa1ab;font-size:13px;line-height:1.6;margin:0}
   @media (max-width:520px){.sites{grid-template-columns:1fr}}
-  .wl-markdown,.wl-action-markdown{display:none!important}
+  .wl-markdown,.wl-action-markdown,.wl-power,.wl-rss{display:none!important}
   footer{margin-top:56px;text-align:center;color:#6e757f;font-size:13px}
   @media (max-width:520px){.cover{height:36vh;min-height:220px}.avatar{width:112px;height:112px;font-size:44px}h1{font-size:32px}.bio{font-size:16px}}
 </style>
@@ -65,7 +65,7 @@
       <div id="waline"></div>
     </section>
 
-    <footer>雨浅浅的个人主页 · <a href="admin.html" style="color:#6e757f">写文章</a></footer>
+    <footer>雨浅浅的个人主页</footer>
   </main>
   <script type="module">
     import { init } from 'https://unpkg.com/@waline/client@v3/dist/waline.js';
@@ -74,7 +74,8 @@
       serverURL: 'https://yuqianqian-waline.orain0814.workers.dev',
       lang: 'zh-CN',
       dark: true,
-      reaction: true,
+      reaction: [1,2,3,4,5,6,7,8,9].map(i=>'https://yuuuawa.github.io/Yu/reactions/'+i+'.gif'),
+      locale: {'zh-CN': {reactionTitle: '你认为这个网站怎么样？'}},
       pageview: true,
       requiredMeta: ['nick'],
       login: 'disable',
@@ -86,7 +87,7 @@
     new MutationObserver(()=>{
       document.querySelectorAll('#waline button, #waline a').forEach(b=>{
         const t=((b.getAttribute('aria-label')||'')+(b.title||'')+(b.href||'')).toLowerCase();
-        if(t.includes('markdown')) b.style.display='none';
+        if(t.includes('markdown')||t.includes('rss')||t.includes('waline')) b.style.display='none';
       });
     }).observe(document.getElementById('waline'),{childList:true,subtree:true});
   </script>
